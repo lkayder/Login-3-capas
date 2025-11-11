@@ -1,0 +1,12 @@
+<?php
+$host = "localhost";
+$usuario = "root";
+$clave = "jair"; // 👈 pon aquí tu contraseña real
+$bd = "login3capas";
+
+try {
+    $conexion = new PDO("mysql:host=$host;dbname=$bd;charset=utf8", $usuario, $clave);
+} catch (PDOException $e) {
+    die("❌ Error de conexión: " . $e->getMessage());
+}
+?>

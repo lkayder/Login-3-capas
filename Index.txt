@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login en tres capas</title>
+</head>
+<body>
+    <h2>Iniciar sesión</h2>
+    <form action="controlador/UsuarioController.php" method="POST">
+        <label>Usuario:</label><br>
+        <input type="text" name="usuario" required><br><br>
+
+        <label>Contraseña:</label><br>
+        <input type="password" name="clave" required><br><br>
+
+        <input type="submit" name="accion" value="Ingresar">
+    </form>
+</body>
+</html>

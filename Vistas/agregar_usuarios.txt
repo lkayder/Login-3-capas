@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Usuario</title>
+</head>
+<body>
+    <h2>Agregar Usuario</h2>
+    <form action="../Controlador/UsuarioController.php" method="POST">
+        <input type="hidden" name="accion" value="agregar">
+        Usuario: <input type="text" name="usuario" required><br>
+        Clave: <input type="password" name="clave" required><br>
+        Rol: 
+        <select name="rol">
+            <option value="ADMIN">ADMIN</option>
+            <option value="USER">USER</option>
+        </select><br>
+        <button type="submit">Guardar</button>
+    </form>
+    <a href="lista_usuarios.php">⬅ Volver</a>
+</body>
+</html>

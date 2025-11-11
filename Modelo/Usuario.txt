@@ -1,0 +1,24 @@
+<?php
+class Usuario {
+    private $usuario;
+    private $clave;
+
+    public function __construct($usuario, $clave) {
+        $this->usuario = $usuario;
+        $this->clave = $clave;
+    }
+
+    public function getUsuario() {
+        return $this->usuario;
+    }
+
+    public function getClave() {
+        return $this->clave;
+    }
+
+    // Validación con la entidad
+    public function validar() {
+        return !empty($this->usuario) && strlen($this->clave) >= 4;
+    }
+}
+?>

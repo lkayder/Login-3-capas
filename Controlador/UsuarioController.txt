@@ -1,0 +1,23 @@
+<?php
+require_once '../modelo/Usuario.php';
+require_once '../datos/UsuarioDAO.php';
+
+if (isset($_POST['accion']) && $_POST['accion'] == 'Ingresar') {
+    $usuario = new Usuario($_POST['usuario'], $_POST['clave']);
+
+    if ($usuario->validar()) {
+        $dao = new UsuarioDAO();
+        $resultado = $dao->validarLogin($usuario->getUsuario(), $usuario->getClave());
+
+        if ($resultado) {
+            echo "<h3>✅ Bienvenido, " . $resultado['usuario'] . "!</h3>";
+        } else {
+            echo "<h3>❌ Usuario o contraseña incorrectos</h3>";
+        }
+    } else {
+        echo "<h3>⚠️ Los datos ingresados no son válidos</h3>";
+    }
+
+    echo "<br><a href='../index.php'>Volver</a>";
+}
+?>

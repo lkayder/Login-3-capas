@@ -1,0 +1,13 @@
+<?php
+require_once "../Modelo/Conexion.php";  // 👈 Ajusta la ruta según tu estructura
+
+class UsuarioDAO {
+    public function validarLogin($usuario, $clave) {
+        $conexion = Conexion::conectar();
+        $sql = "SELECT * FROM usuarios WHERE usuario = ? AND clave = ?";
+        $stmt = $conexion->prepare($sql);
+        $stmt->execute([$usuario, $clave]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+}
+?>

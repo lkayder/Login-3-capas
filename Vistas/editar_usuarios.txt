@@ -1,0 +1,32 @@
+<?php
+require_once '../Datos/UsuarioDAO.php';
+$dao = new UsuarioDAO();
+$usuario = $dao->obtenerUsuarioPorId($_GET["id"]);
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Usuario</title>
+</head>
+<body>
+    <h2>Editar Usuario</h2>
+    <form action="../Controlador/UsuarioController.php" method="POST">
+        <input type="hidden" name="id" value="<?= $usuario["id"] ?>">
+        <label>Usuario:</label><br>
+        <input type="text" name="usuario" value="<?= $usuario["usuario"] ?>" required><br><br>
+
+        <label>Clave:</label><br>
+        <input type="text" name="clave" value="<?= $usuario["clave"] ?>" required><br><br>
+
+        <label>Rol:</label><br>
+        <select name="rol">
+            <option value="ADMIN" <?= $usuario["rol"] == "ADMIN" ? "selected" : "" ?>>ADMIN</option>
+            <option value="USER" <?= $usuario["rol"] == "USER" ? "selected" : "" ?>>USER</option>
+        </select><br><br>
+
+        <input type="submit" name="accion" value="Actualizar">
+    </form>
+</body>
+</html>
